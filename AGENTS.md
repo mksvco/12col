@@ -5,10 +5,11 @@ Browser tool that draws column/row grid guides for any canvas size, previews the
 ## Layout
 
 - `index.html`: the whole app (CSS, markup and one IIFE of vanilla JS).
-- `CNAME`: custom domain, `12col.xyz`. `.nojekyll`: Pages serves files as they are.
+- `CNAME`: custom domain, `12col.xyz`.
+- `_config.yml`: Jekyll settings for GitHub Pages; `exclude` lists repo files that must not be published.
 - `CLAUDE.md`: symlink to this file. Edit `AGENTS.md`.
 
-There is no build step, package manager, dependency, test suite, linter or CI. The page makes no external requests: no CDN scripts, web fonts or analytics. Keep it that way unless asked.
+There is no local build step, package manager, dependency, test suite, linter or CI. The page makes no external requests: no CDN scripts, web fonts or analytics. Keep it that way unless asked.
 
 ## Run and check
 
@@ -18,7 +19,9 @@ With no tests, check changes in a browser: preview, Export PNG, Copy PNG, Copy S
 
 ## Deploy
 
-GitHub Pages serves the root of `main`, so a push to `main` goes live, and every file in the repo is public on the site.
+GitHub Pages serves the root of `main`, so a push to `main` goes live. Pages builds with Jekyll, which copies `index.html` unchanged and leaves out the files under `exclude` in `_config.yml`.
+
+`AGENTS.md` and `CLAUDE.md` must stay off the public site. Add any other internal file to `exclude`, and don't add `.nojekyll` back: it turns the exclusions off.
 
 ## How it works
 
